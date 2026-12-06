@@ -1,6 +1,8 @@
-// Question Link: 
+// Question Link: https://leetcode.com/problems/valid-arrangement-of-pairs/description
 
 // MEHTOD 1: USING HIERHOLZER's ALGORITHM (DFS with stack):
+// Problem specifies that theere exist a path so, we dont have to check if there exist a EULER PATH or not. We are sure it exist
+
 
 
 class Solution {
