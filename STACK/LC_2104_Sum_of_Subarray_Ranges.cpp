@@ -24,7 +24,15 @@ public:
 };
 
 
-// METHOD 2: Using Stacksn ---> Previous-Next Smaller-Greater element
+/* 
+METHOD 2: Using Stacksn ---> Previous-Next Smaller-Greater element
+   Subarray1       Subarray2       Subarray3                SubarrayN
+       ↓               ↓               ↓                        ↓
+((max1 - min1) + (max2 - min2) + (max3 - min3) ........ + (maxN - minN))    N denotes Nth subarray
+above equaion becomes --> ((max1 + max2 + max3....maxN) - (min1 + min2 + min3....minN))
+Above equation simply means --> (Sum of all max from all subarrays) - (sum of all min from all subarrays)
+So our target is simple ---> just find out sum of all max of subarrays and sum of all min of subarrays and return the difference of the both4
+*/
 
 class Solution {
 public:
@@ -133,7 +141,10 @@ public:
 
     long long subArrayRanges(vector<int>& nums) {
         n = nums.size();
-
+        // N denotes Nth subarray
+        // ((max1 - min1) + (max2 - min2) + (max3 - min3) ........ + (maxN - minN))
+        // above equaion becomes --> ((max1 + max2 + max3....maxN) - (min1 + min2 + min3....minN))
+        // Above equation simply means --> (Sum of all max from all subarrays) - (sum of all min from all subarrays)
         return (long long)sumSubarrayMax(nums) - (long long)sumSubarrayMin(nums);
     }
 };
